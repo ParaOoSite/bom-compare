@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BOM物料差异对比</title>
+    <link rel="stylesheet" href="/app.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <h1>BOM物料差异对比</h1>
+      </div>
+      <div class="header-actions">
+        <button class="ghost" id="resetBtn" type="button">使用默认附件</button>
+        <button class="primary" id="compareBtn" type="button">开始对比</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="setup-grid" aria-label="文件设置">
+        <div class="source-box">
+          <div class="source-title">
+            <span>A</span>
+            <div>
+              <h2>BOM核对文件</h2>
+            </div>
+          </div>
+          <label class="file-picker">
+            <input id="leftFile" type="file" accept=".xlsx,.xlsm,.xls" />
+            <span>选择替换文件</span>
+          </label>
+        </div>
+
+        <div class="source-box">
+          <div class="source-title">
+            <span>B</span>
+            <div>
+              <h2>XP BOM文件</h2>
+            </div>
+          </div>
+          <label class="file-picker">
+            <input id="rightFile" type="file" accept=".xlsx,.xlsm,.xls" />
+            <span>选择替换文件</span>
+          </label>
+        </div>
+
+        <div class="settings-box">
+          <label class="toggle">
+            <input id="wireScale" type="checkbox" checked />
+            <span>线材统一按 mm 对比（BOM核对 *1000）</span>
+          </label>
+          <p>BOM核对文件中的 MT/M 线材用量会转换为 mm；XP BOM 的 Per Length 数量保持原值。线材按“线型_线径”汇总，例如 0.35(FLRY-B)黄/黑 汇总为 FLRY-B_0.35。</p>
+          <p>支持标准 .xlsx 和 WPS/Excel 导出的 HTML 表格；旧版二进制 .xls 需要先另存为 .xlsx。</p>
+        </div>
+      </section>
+
+      <section class="summary-grid" aria-label="汇总">
+        <div class="metric">
+          <span>差异项</span>
+          <strong id="diffItems">-</strong>
+        </div>
+        <div class="metric">
+          <span>对比项</span>
+          <strong id="totalItems">-</strong>
+        </div>
+        <div class="metric accent-wire">
+          <span>线材差异</span>
+          <strong id="wireMetric">-</strong>
+        </div>
+        <div class="metric accent-terminal">
+          <span>端子差异</span>
+          <strong id="terminalMetric">-</strong>
+        </div>
+        <div class="metric accent-connector">
+          <span>插件差异</span>
+          <strong id="connectorMetric">-</strong>
+        </div>
+      </section>
+
+      <section class="toolbar" aria-label="筛选">
+        <div class="segments" id="categoryTabs">
+          <button class="active" type="button" data-category="all">全部</button>
+          <button type="button" data-category="wire">线材</button>
+          <button type="button" data-category="terminal">端子</button>
+          <button type="button" data-category="connector">插件</button>
+        </div>
+        <div class="filters">
+          <select id="statusFilter" aria-label="状态筛选">
+            <option value="all">全部状态</option>
+            <option value="diff">仅看差异</option>
+            <option value="一致">一致</option>
+            <option value="数量差异">数量差异</option>
+            <option value="仅BOM核对">仅BOM核对</option>
+            <option value="仅XP BOM">仅XP BOM</option>
+          </select>
+          <input id="searchInput" type="search" placeholder="搜索物料号、规格或明细" />
+          <button class="ghost" id="exportBtn" type="button">导出CSV</button>
+        </div>
+      </section>
+
+      <p class="status-line" id="statusLine">准备对比默认附件。</p>
+
+      <section class="table-wrap" aria-label="差异表">
+        <table>
+          <thead>
+            <tr>
+              <th>类别</th>
+              <th>对比键</th>
+              <th>BOM核对用量</th>
+              <th>XP BOM用量</th>
+              <th>差异</th>
+              <th>单位</th>
+              <th>状态</th>
+              <th>来源明细</th>
+            </tr>
+          </thead>
+          <tbody id="resultBody">
+            <tr>
+              <td colspan="8" class="empty">正在读取数据</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
